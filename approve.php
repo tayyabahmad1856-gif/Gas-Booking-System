@@ -1,0 +1,23 @@
+<?php
+session_start();
+include("config/gbms.php");
+
+ $id = $_GET['id']; 
+    $select ="select * FROM `gbms_book_cylinder` where id ='$id'";
+    $query = mysqli_query($connection, $select);
+
+    $fetch = mysqli_fetch_array($query);   
+          $UPDATE = "UPDATE gbms_book_cylinder SET  status ='approved'  WHERE id = '$id'";
+           $run = mysqli_query($connection, $UPDATE);
+            if ($run) {
+        echo "<script>alert('approved successfully'); window.location.href = 'view_cylinder.php';</script>";
+    } else {
+        echo "<script>alert('Error in approval. Please try again.'); window.location.href = 'view_cylinder.php';</script>";
+    
+
+
+}
+
+    
+       
+?>
